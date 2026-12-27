@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quản lý sách - Thư viện trường đại học</title>
+<link rel="icon" href="asset/logo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="asset/bootstrap-icons/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="books">
+<header id="topbar"></header>
+<main>
+  <h2 data-sv="Tra cứu sách">Quản lý sách</h2>
+
+  <div class="panel" data-only="thuthu">
+    <div class="grid">
+      <div><label for="bMa">Mã sách</label><input id="bMa" autocomplete="off"></div>
+      <div><label for="bTen">Tên sách</label><input id="bTen" autocomplete="off"></div>
+      <div><label for="bTl">Thể loại</label><select id="bTl"></select></div>
+      <div><label for="bNxb">Nhà xuất bản</label><input id="bNxb" list="nxbList" autocomplete="off"><datalist id="nxbList"></datalist></div>
+      <div><label for="bTg">Tác giả</label><input id="bTg" autocomplete="off"></div>
+      <div><label for="bNam">Năm xuất bản</label><input id="bNam" inputmode="numeric"></div>
+      <div><label for="bTb">Số lần tái bản</label><input id="bTb" inputmode="numeric" value="0"></div>
+      <div><label for="bVt">Vị trí kệ (theo thể loại)</label><input id="bVt" readonly></div>
+    </div>
+    <div class="coverrow">
+      <img class="cover-img" id="bCover" src="asset/bia/macdinh.svg" alt="Ảnh bìa sách">
+      <div><label for="bImg">Tên file ảnh trong asset/bia</label><input id="bImg" placeholder="ví dụ: s001.svg" autocomplete="off"></div>
+      <div><label for="bFile">Hoặc chọn ảnh từ máy (tối đa 300 KB)</label><input id="bFile" type="file" accept="image/*"></div>
+    </div>
+    <div class="row">
+      <button class="btn" id="bAdd" type="button">Thêm</button>
+      <button class="btn alt" id="bEdit" type="button">Sửa</button>
+      <button class="btn del" id="bDel" type="button">Xóa</button>
+      <button class="btn alt" id="bClear" type="button">Làm mới</button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="grid" style="grid-template-columns:minmax(220px,320px) 220px;margin-bottom:12px">
+      <div>
+        <label for="bFind">Tìm theo tên sách hoặc tác giả</label>
+        <input id="bFind" autocomplete="off">
+      </div>
+      <div>
+        <label for="bCategory">Lọc theo thể loại</label>
+        <select id="bCategory">
+          <option value="">Tất cả thể loại</option>
+        </select>
+      </div>
+    </div>
+    <div class="wrap"><table>
+      <thead><tr><th>Bìa</th><th>Mã</th><th>Tên sách</th><th>Thể loại</th><th>Tác giả</th><th>Năm XB</th><th>Tái bản</th><th>Vị trí</th><th>Tình trạng</th></tr></thead>
+      <tbody id="bBody"></tbody>
+    </table></div>
+  </div>
+</main>
+<div id="msg" role="status" aria-live="polite"></div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <section class="footer-info" aria-labelledby="footerTitle">
+      <p class="footer-label">TRƯỜNG ĐẠI HỌC TRÀ VINH</p>
+      <h2 id="footerTitle">ĐẠI HỌC TRÀ VINH</h2>
+      <p class="footer-promise">Tận tâm <span>·</span> Minh bạch <span>·</span> Thân thiện <span>·</span> Sáng tạo</p>
+      <address>
+        <p><i class="bi bi-geo-alt-fill" aria-hidden="true"></i><span>126 Nguyễn Thiện Thành, Phường Hòa Thuận, tỉnh Vĩnh Long</span></p>
+        <p><i class="bi bi-telephone-fill" aria-hidden="true"></i><span>Điện thoại: <a href="tel:+842943855246">(+84) 2943 855 246</a> <span class="footer-fax">Fax: (+84) 2943 855 217</span></span></p>
+        <p><i class="bi bi-envelope-fill" aria-hidden="true"></i><a href="mailto:tvu@tvu.edu.vn">tvu@tvu.edu.vn</a></p>
+      </address>
+    </section>
+    <section class="footer-connect" aria-labelledby="footerConnectTitle">
+      <h2 id="footerConnectTitle">KẾT NỐI VỚI TVU</h2>
+      <ul class="footer-social" aria-label="Mạng xã hội">
+        <li><span class="footer-social-mark" aria-label="Facebook"><i class="bi bi-facebook" aria-hidden="true"></i></span></li>
+        <li><span class="footer-social-mark footer-zalo" aria-label="Zalo">Zalo</span></li>
+        <li><span class="footer-social-mark" aria-label="TikTok"><i class="bi bi-tiktok" aria-hidden="true"></i></span></li>
+        <li><span class="footer-social-mark" aria-label="YouTube"><i class="bi bi-youtube" aria-hidden="true"></i></span></li>
+      </ul>
+    </section>
+  </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

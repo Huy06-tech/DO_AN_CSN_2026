@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400">
+<rect width="300" height="400" fill="#3d4f7a"/>
+<rect x="0" y="0" width="22" height="400" fill="#2a3856"/>
+<rect x="48" y="48" width="204" height="3" fill="#ffffff" opacity="0.7"/>
+<text x="150" y="170" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="600" fill="#ffffff">Cơ sở</text><text x="150" y="204" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-weight="600" fill="#ffffff">dữ liệu</text>
+<rect x="48" y="340" width="204" height="3" fill="#ffffff" opacity="0.7"/>
+<text x="150" y="368" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="14" fill="#ffffff" opacity="0.85">Thư viện trường đại học</text>
+</svg>

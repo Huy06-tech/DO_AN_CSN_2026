@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vị trí kệ sách - Thư viện trường đại học</title>
+<link rel="icon" href="asset/logo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="asset/bootstrap-icons/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="shelves">
+<header id="topbar"></header>
+<main>
+  <h2>Vị trí kệ sách</h2>
+
+  <div class="panel" data-only="thuthu">
+    <div class="grid">
+      <div><label for="sTl">Thể loại</label><select id="sTl"></select></div>
+      <div><label for="sMa">Mã kệ</label><input id="sMa" autocomplete="off"></div>
+      <div><label for="sTang">Tầng</label><input id="sTang" inputmode="numeric"></div>
+      <div><label for="sCap">Sức chứa (cuốn)</label><input id="sCap" inputmode="numeric"></div>
+    </div>
+    <div class="row">
+      <button class="btn" id="sAdd" type="button">Thêm</button>
+      <button class="btn alt" id="sEdit" type="button">Sửa</button>
+      <button class="btn del" id="sDel" type="button">Xóa</button>
+      <button class="btn alt" id="sClear" type="button">Làm mới</button>
+    </div>
+  </div>
+
+  <div class="panel wrap">
+    <table>
+      <thead><tr><th>Kệ</th><th>Thể loại</th><th>Tầng</th><th>Số sách / sức chứa</th></tr></thead>
+      <tbody id="sBody"></tbody>
+    </table>
+  </div>
+</main>
+<div id="msg" role="status" aria-live="polite"></div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <section class="footer-info" aria-labelledby="footerTitle">
+      <p class="footer-label">TRƯỜNG ĐẠI HỌC TRÀ VINH</p>
+      <h2 id="footerTitle">ĐẠI HỌC TRÀ VINH</h2>
+      <p class="footer-promise">Tận tâm <span>·</span> Minh bạch <span>·</span> Thân thiện <span>·</span> Sáng tạo</p>
+      <address>
+        <p><i class="bi bi-geo-alt-fill" aria-hidden="true"></i><span>126 Nguyễn Thiện Thành, Phường Hòa Thuận, tỉnh Vĩnh Long</span></p>
+        <p><i class="bi bi-telephone-fill" aria-hidden="true"></i><span>Điện thoại: <a href="tel:+842943855246">(+84) 2943 855 246</a> <span class="footer-fax">Fax: (+84) 2943 855 217</span></span></p>
+        <p><i class="bi bi-envelope-fill" aria-hidden="true"></i><a href="mailto:tvu@tvu.edu.vn">tvu@tvu.edu.vn</a></p>
+      </address>
+    </section>
+    <section class="footer-connect" aria-labelledby="footerConnectTitle">
+      <h2 id="footerConnectTitle">KẾT NỐI VỚI TVU</h2>
+      <ul class="footer-social" aria-label="Mạng xã hội">
+        <li><span class="footer-social-mark" aria-label="Facebook"><i class="bi bi-facebook" aria-hidden="true"></i></span></li>
+        <li><span class="footer-social-mark footer-zalo" aria-label="Zalo">Zalo</span></li>
+        <li><span class="footer-social-mark" aria-label="TikTok"><i class="bi bi-tiktok" aria-hidden="true"></i></span></li>
+        <li><span class="footer-social-mark" aria-label="YouTube"><i class="bi bi-youtube" aria-hidden="true"></i></span></li>
+      </ul>
+    </section>
+  </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

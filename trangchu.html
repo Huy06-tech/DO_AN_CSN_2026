@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trang chủ - Thư viện trường đại học</title>
+<link rel="icon" href="asset/logo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="asset/bootstrap-icons/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="home">
+<header id="topbar"></header>
+<main class="home-main">
+  <h2 id="hello">Tổng quan</h2>
+  <div class="librarian-home" id="librarianHome" data-only="thuthu" hidden>
+    <section class="librarian-tools" aria-label="Tìm kiếm và thao tác nhanh">
+      <form class="librarian-search" id="librarianSearch" role="search">
+        <label class="visually-hidden" for="librarianQuery">Tìm theo mã sinh viên, tên sinh viên hoặc tên sách</label>
+        <i class="bi bi-search" aria-hidden="true"></i>
+        <input id="librarianQuery" type="search" placeholder="Mã SV, tên sinh viên hoặc tên sách..." autocomplete="off">
+        <button type="submit">Tìm</button>
+      </form>
+      <nav class="librarian-actions" aria-label="Thao tác nhanh">
+        <a href="muonsach.html#lSv"><i class="bi bi-journal-plus" aria-hidden="true"></i><span>Cho mượn</span></a>
+        <a href="muonsach.html?action=return#lReturn"><i class="bi bi-arrow-return-left" aria-hidden="true"></i><span>Nhận trả</span></a>
+        <a href="quanlysach.html#bAdd"><i class="bi bi-plus-square" aria-hidden="true"></i><span>Thêm sách</span></a>
+      </nav>
+    </section>
+
+    <div class="librarian-primary-grid">
+      <section class="home-section overdue-section" aria-labelledby="overdueTitle">
+        <header class="home-section-heading">
+          <div><p class="section-kicker">ƯU TIÊN XỬ LÝ</p><h3 id="overdueTitle">Cần xử lý</h3></div>
+          <span class="overdue-count" id="overdueCount">0</span>
+        </header>
+        <div id="overdueLoans"></div>
+      </section>
+
+      <section class="home-section overview-section" aria-labelledby="overviewTitle">
+        <header class="home-section-heading">
+          <div><p class="section-kicker">HÔM NAY</p><h3 id="overviewTitle">Tổng quan</h3></div>
+        </header>
+        <div class="librarian-metrics">
+          <a href="quanlysach.html"><strong id="metricBooks">0</strong><span>Đầu sách</span></a>
+          <a href="kesach.html"><strong id="metricShelves">0</strong><span>Kệ sách</span></a>
+          <a href="muonsach.html"><strong id="metricOpenLoans">0</strong><span>Đang mượn</span></a>
+          <a class="metric-alert" href="muonsach.html"><strong id="metricOverdue">0</strong><span>Quá hạn</span></a>
+        </div>
+      </section>
+    </div>
+
+    <div class="librarian-secondary-grid">
+      <section class="home-section recent-section" aria-labelledby="recentTitle">
+        <header class="home-section-heading">
+          <div><p class="section-kicker">HOẠT ĐỘNG</p><h3 id="recentTitle">Mượn / trả gần đây</h3></div>
+          <a href="muonsach.html">Tất cả lượt mượn <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+        </header>
+        <div id="recentLoans" class="recent-loans"></div>
+      </section>
+
+      <section class="home-section shelf-status-section" aria-labelledby="shelfStatusTitle">
+        <header class="home-section-heading">
+          <div><p class="section-kicker">SỨC CHỨA</p><h3 id="shelfStatusTitle">Tình trạng kệ</h3></div>
+          <a href="kesach.html" aria-label="Quản lý kệ sách"><i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+        </header>
+        <div id="shelfStatus" class="shelf-status-list"></div>
+      </section>
+    </div>
+  </div>
+  <div class="student-home" id="studentHome" data-only="sinhvien" hidden>
+    <section class="student-search" aria-labelledby="studentSearchTitle">
+      <div class="student-search-heading">
+        <p class="section-kicker">THƯ VIỆN ĐẠI HỌC TRÀ VINH</p>
+        <h3 id="studentSearchTitle">Tìm sách bạn cần</h3>
+      </div>
+      <form class="home-search" id="homeSearch" role="search">
+        <label class="visually-hidden" for="homeQuery">Tìm theo tên sách hoặc tác giả</label>
+        <i class="bi bi-search" aria-hidden="true"></i>
+        <input id="homeQuery" type="search" placeholder="Tên sách, tác giả..." autocomplete="off">
+        <button type="submit"><i class="bi bi-arrow-right" aria-hidden="true"></i><span>Tìm sách</span></button>
+      </form>
+      <div class="category-shortcuts">
+        <span class="category-label">Thể loại</span>
+        <div id="homeCategories" class="category-links"></div>
+      </div>
+    </section>
+
+    <div class="student-home-primary">
+      <section class="home-section new-books-section" aria-labelledby="newBooksTitle">
+        <header class="home-section-heading">
+          <div><p class="section-kicker">GỢI Ý ĐỌC</p><h3 id="newBooksTitle">Sách mới về</h3></div>
+          <a href="quanlysach.html">Tất cả sách <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+        </header>
+        <div id="homeNewBooks" class="new-books-grid"></div>
+      </section>
+
+      <section class="home-section my-books-section" aria-labelledby="myBooksTitle">
+        <header class="home-section-heading">
+          <div><p class="section-kicker">THEO DÕI CÁ NHÂN</p><h3 id="myBooksTitle">Sách của tôi</h3></div>
+          <a href="muonsach.html" aria-label="Xem toàn bộ lượt mượn"><i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+        </header>
+        <div id="homeLoans"></div>
+      </section>
+    </div>
+
+    <div class="student-home-secondary">
+      <section class="home-section shelves-section" aria-labelledby="shelvesTitle">
+        <header class="home-section-heading">
+          <div><p class="section-kicker">TÌM SÁCH TẠI THƯ VIỆN</p><h3 id="shelvesTitle">Sơ đồ kệ sách</h3></div>
+          <a href="kesach.html">Vị trí kệ <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+        </header>
+        <div id="homeShelves" class="shelf-map"></div>
+      </section>
+
+      <aside class="home-info-column">
+        <section class="home-section hours-section" aria-labelledby="hoursTitle">
+          <div class="info-icon"><i class="bi bi-clock-history" aria-hidden="true"></i></div>
+          <div><p class="section-kicker">THỜI GIAN PHỤC VỤ</p><h3 id="hoursTitle">Giờ mở cửa</h3><p>Theo lịch hoạt động của thư viện trong học kỳ.</p></div>
+        </section>
+        <section class="home-section notice-section" aria-labelledby="noticeTitle">
+          <div class="info-icon notice-icon"><i class="bi bi-megaphone" aria-hidden="true"></i></div>
+          <div><p class="section-kicker">CẬP NHẬT</p><h3 id="noticeTitle">Thông báo</h3><p id="homeNotice">Chưa có thông báo mới.</p></div>
+        </section>
+      </aside>
+    </div>
+  </div>
+</main>
+<div id="msg" role="status" aria-live="polite"></div>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <section class="footer-info" aria-labelledby="footerTitle">
+      <p class="footer-label">TRƯỜNG ĐẠI HỌC TRÀ VINH</p>
+      <h2 id="footerTitle">ĐẠI HỌC TRÀ VINH</h2>
+      <p class="footer-promise">Tận tâm <span>·</span> Minh bạch <span>·</span> Thân thiện <span>·</span> Sáng tạo</p>
+      <address>
+        <p><i class="bi bi-geo-alt-fill" aria-hidden="true"></i><span>126 Nguyễn Thiện Thành, Phường Hòa Thuận, tỉnh Vĩnh Long</span></p>
+        <p><i class="bi bi-telephone-fill" aria-hidden="true"></i><span>Điện thoại: <a href="tel:+842943855246">(+84) 2943 855 246</a> <span class="footer-fax">Fax: (+84) 2943 855 217</span></span></p>
+        <p><i class="bi bi-envelope-fill" aria-hidden="true"></i><a href="mailto:tvu@tvu.edu.vn">tvu@tvu.edu.vn</a></p>
+      </address>
+    </section>
+    <section class="footer-connect" aria-labelledby="footerConnectTitle">
+      <h2 id="footerConnectTitle">KẾT NỐI VỚI TVU</h2>
+      <ul class="footer-social" aria-label="Mạng xã hội">
+        <li><span class="footer-social-mark" aria-label="Facebook"><i class="bi bi-facebook" aria-hidden="true"></i></span></li>
+        <li><span class="footer-social-mark footer-zalo" aria-label="Zalo">Zalo</span></li>
+        <li><span class="footer-social-mark" aria-label="TikTok"><i class="bi bi-tiktok" aria-hidden="true"></i></span></li>
+        <li><span class="footer-social-mark" aria-label="YouTube"><i class="bi bi-youtube" aria-hidden="true"></i></span></li>
+      </ul>
+    </section>
+  </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
