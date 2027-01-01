@@ -168,19 +168,11 @@ function applyRole(user) {
 
 function initLogin() {
   if (getUser()) { location.replace('trangchu.html'); return; }
-  let role = 'sinhvien';
-  const tabs = document.querySelectorAll('[data-roletab]');
-  tabs.forEach(b => b.addEventListener('click', () => {
-    role = b.dataset.roletab;
-    tabs.forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
-    $('lblId').textContent = role === 'thuthu' ? 'Tài khoản thủ thư' : 'Mã sinh viên';
-    $('lErr').textContent = ''; $('lId').value = ''; $('lPw').value = ''; $('lId').focus();
-  }));
   $('fLogin').addEventListener('submit', e => {
     e.preventDefault();
     const id = $('lId').value.trim(), pw = $('lPw').value;
     if (!id || !pw) { $('lErr').textContent = 'Nhập tài khoản và mật khẩu.'; return; }
-    const u = db.users.find(x => x.role === role && x.id.toLowerCase() === id.toLowerCase() && x.pass === pw);
+    const u = db.users.find(x => x.id.toLowerCase() === id.toLowerCase() && x.pass === pw);
     if (!u) { $('lErr').textContent = 'Sai tài khoản hoặc mật khẩu.'; $('lPw').value = ''; $('lPw').focus(); return; }
     setUser(u);
     location.href = 'trangchu.html';

@@ -25,7 +25,7 @@ function login_user(array $userRow): void
         'id'        => (int) $userRow['id'],
         'username'  => $userRow['username'],
         'full_name' => $userRow['full_name'],
-        'role'      => $userRow['role'],
+        'role'      => $userRow['role_code'],
     ];
 }
 
@@ -55,7 +55,12 @@ function require_login(): array
     }
 
     $pdo = get_pdo();
-    $stmt = $pdo->prepare('SELECT id, username, full_name, role, status FROM users WHERE id = ? LIMIT 1');
+    $sql = 'SELECT u.id, u.username, u.full_name, u.status, r.code AS role_code
+            FROM users u
+            INNER JOIN roles r ON r.id = u.role_id
+            WHERE u.id = ?
+            LIMIT 1';
+    $stmt = $pdo->prepare($sql);
     $stmt->execute([$sessionUser['id']]);
     $dbUser = $stmt->fetch();
 
@@ -70,7 +75,7 @@ function require_login(): array
         'id'        => (int) $dbUser['id'],
         'username'  => $dbUser['username'],
         'full_name' => $dbUser['full_name'],
-        'role'      => $dbUser['role'],
+        'role'      => $dbUser['role_code'],
     ];
 
     return $_SESSION['user'];

@@ -1,14 +1,8 @@
 <?php
 declare(strict_types=1);
 
-const BOOK_CATEGORIES = [
-    'Công nghệ thông tin',
-    'Kinh tế',
-    'Ngoại ngữ',
-    'Thương mại điện tử',
-];
-
 const DEFAULT_COVER = 'asset/bia/macdinh.svg';
+const FINE_PER_DAY  = 5000; // 5.000 VNĐ / ngày quá hạn khi trả sách
 
 const ROLE_NAMES = [
     'thuthu'   => 'Thủ thư',
@@ -32,6 +26,11 @@ function fmt_date(?string $iso): string
     return $parts[2] . '/' . $parts[1] . '/' . $parts[0];
 }
 
+function fmt_money(int|float|string $amount): string
+{
+    return number_format((float) $amount, 0, ',', '.') . ' đ';
+}
+
 function cover_url(?string $img): string
 {
     $name = trim((string) $img);
@@ -46,23 +45,90 @@ function cover_url(?string $img): string
     return DEFAULT_COVER;
 }
 
-function get_shelf_map(PDO $pdo): array
+function get_categories(PDO $pdo): array
 {
-    $rows = $pdo->query('SELECT * FROM shelves ORDER BY code ASC')->fetchAll();
-    $map = [];
-    foreach ($rows as $row) {
-        $map[$row['category']] = $row;
-    }
-    return $map;
+    return $pdo->query('SELECT id, name, description FROM categories ORDER BY id ASC')->fetchAll();
 }
 
-function shelf_label(array $shelfMap, string $category): string
+function get_publishers(PDO $pdo): array
 {
-    if (!isset($shelfMap[$category])) {
-        return 'Chưa xếp kệ';
+    return $pdo->query('SELECT id, name FROM publishers ORDER BY name ASC')->fetchAll();
+}
+
+function get_authors(PDO $pdo): array
+{
+    return $pdo->query('SELECT id, name FROM authors ORDER BY name ASC')->fetchAll();
+}
+
+function get_locations(PDO $pdo): array
+{
+    return $pdo->query('SELECT id, code, floor, area_name, description FROM locations ORDER BY floor ASC, code ASC')->fetchAll();
+}
+
+function get_departments(PDO $pdo): array
+{
+    return $pdo->query('SELECT id, code, name FROM departments ORDER BY name ASC')->fetchAll();
+}
+
+function resolve_publisher_id(PDO $pdo, string $publisherName): ?int
+{
+    $name = trim($publisherName);
+    if ($name === '') {
+        return null;
     }
-    $s = $shelfMap[$category];
-    return 'Kệ ' . $s['code'] . ' - Tầng ' . $s['floor'];
+    $stmt = $pdo->prepare('SELECT id FROM publishers WHERE name = ? LIMIT 1');
+    $stmt->execute([$name]);
+    $row = $stmt->fetch();
+    if ($row) {
+        return (int) $row['id'];
+    }
+    $ins = $pdo->prepare('INSERT INTO publishers (name) VALUES (?)');
+    $ins->execute([$name]);
+    return (int) $pdo->lastInsertId();
+}
+
+function resolve_author_id(PDO $pdo, string $authorName): ?int
+{
+    $name = trim($authorName);
+    if ($name === '') {
+        return null;
+    }
+    $stmt = $pdo->prepare('SELECT id FROM authors WHERE name = ? LIMIT 1');
+    $stmt->execute([$name]);
+    $row = $stmt->fetch();
+    if ($row) {
+        return (int) $row['id'];
+    }
+    $ins = $pdo->prepare('INSERT INTO authors (name) VALUES (?)');
+    $ins->execute([$name]);
+    return (int) $pdo->lastInsertId();
+}
+
+function resolve_publish_year_id(PDO $pdo, int $year): int
+{
+    $stmt = $pdo->prepare('SELECT id FROM publish_years WHERE year_value = ? LIMIT 1');
+    $stmt->execute([$year]);
+    $row = $stmt->fetch();
+    if ($row) {
+        return (int) $row['id'];
+    }
+    $ins = $pdo->prepare('INSERT INTO publish_years (year_value, note) VALUES (?, ?)');
+    $ins->execute([$year, 'Ấn bản năm ' . $year]);
+    return (int) $pdo->lastInsertId();
+}
+
+function resolve_edition_id(PDO $pdo, int $editionNumber): int
+{
+    $stmt = $pdo->prepare('SELECT id FROM editions WHERE edition_number = ? LIMIT 1');
+    $stmt->execute([$editionNumber]);
+    $row = $stmt->fetch();
+    if ($row) {
+        return (int) $row['id'];
+    }
+    $label = $editionNumber === 0 ? 'Xuất bản lần đầu' : ('Tái bản lần ' . $editionNumber);
+    $ins = $pdo->prepare('INSERT INTO editions (edition_number, label) VALUES (?, ?)');
+    $ins->execute([$editionNumber, $label]);
+    return (int) $pdo->lastInsertId();
 }
 
 function set_flash(string $message, string $type = 'success'): void
